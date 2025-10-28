@@ -1,1 +1,147 @@
-//this is a first code
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="香港提貨店大亨">
+    <title>香港提貨店大亨 🏪</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 遊戲主界面 -->
+    <div id="game-container">
+        <!-- 頂部狀態欄 -->
+        <div class="status-bar">
+            <div class="stat-item">
+                <span class="icon">💰</span>
+                <span id="money">1000</span>
+            </div>
+            <div class="stat-item">
+                <span class="icon">📦</span>
+                <span id="packages">0</span>/<span id="maxPackages">10</span>
+            </div>
+            <div class="stat-item">
+                <span class="icon">⭐</span>
+                <span id="level">1</span>
+            </div>
+            <div class="stat-item">
+                <span class="icon">😊</span>
+                <span id="reputation">100</span>
+            </div>
+        </div>
+
+        <!-- 商店名稱 -->
+        <div class="shop-header">
+            <h1 id="shopName">旺角提貨站</h1>
+            <p class="shop-subtitle">快速、安全、可靠</p>
+        </div>
+
+        <!-- 遊戲區域 -->
+        <div class="game-area">
+            <!-- 倉庫區 -->
+            <div class="storage-section">
+                <h2>📦 倉庫</h2>
+                <div id="storage" class="storage-grid"></div>
+            </div>
+
+            <!-- 客戶隊列 -->
+            <div class="queue-section">
+                <h2>👥 等待取貨的客戶</h2>
+                <div id="customerQueue" class="customer-queue"></div>
+            </div>
+        </div>
+
+        <!-- 操作按鈕區 -->
+        <div class="action-buttons">
+            <button id="receivePackageBtn" class="btn btn-primary">
+                <span class="btn-icon">📥</span>
+                <span class="btn-text">接收包裹</span>
+                <span class="btn-cost">-HK$50</span>
+            </button>
+            <button id="callCustomerBtn" class="btn btn-success">
+                <span class="btn-icon">📢</span>
+                <span class="btn-text">通知客戶</span>
+            </button>
+            <button id="upgradeBtn" class="btn btn-warning">
+                <span class="btn-icon">⬆️</span>
+                <span class="btn-text">升級商店</span>
+                <span class="btn-cost">HK$<span id="upgradeCost">500</span></span>
+            </button>
+        </div>
+
+        <!-- 訊息通知 -->
+        <div id="notification" class="notification"></div>
+
+        <!-- 升級選單 -->
+        <div id="upgradeMenu" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🏪 升級商店</h2>
+                    <button class="close-btn" onclick="closeUpgradeMenu()">✕</button>
+                </div>
+                <div class="upgrade-options">
+                    <div class="upgrade-option" onclick="upgradeStorage()">
+                        <div class="upgrade-icon">📦</div>
+                        <div class="upgrade-info">
+                            <h3>擴充倉庫</h3>
+                            <p>增加 5 個存儲空間</p>
+                            <p class="upgrade-price">HK$<span id="storageCost">500</span></p>
+                        </div>
+                    </div>
+                    <div class="upgrade-option" onclick="upgradeEfficiency()">
+                        <div class="upgrade-icon">⚡</div>
+                        <div class="upgrade-info">
+                            <h3>提升效率</h3>
+                            <p>縮短處理時間 20%</p>
+                            <p class="upgrade-price">HK$<span id="efficiencyCost">800</span></p>
+                        </div>
+                    </div>
+                    <div class="upgrade-option" onclick="upgradeLocation()">
+                        <div class="upgrade-icon">🏢</div>
+                        <div class="upgrade-info">
+                            <h3>升級店鋪</h3>
+                            <p>遷移至更好地段</p>
+                            <p class="upgrade-price">HK$<span id="locationCost">2000</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 遊戲教學 -->
+        <div id="tutorial" class="modal" style="display: block;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>🎮 歡迎來到香港提貨店大亨！</h2>
+                </div>
+                <div class="tutorial-content">
+                    <h3>遊戲目標：</h3>
+                    <p>經營你的提貨店，服務客戶，賺取收入，成為香港最成功的提貨店老闆！</p>
+
+                    <h3>如何遊玩：</h3>
+                    <ol>
+                        <li>💰 <strong>接收包裹</strong>：支付 HK$50 接收快遞包裹</li>
+                        <li>📢 <strong>通知客戶</strong>：包裹到達後通知客戶前來取貨</li>
+                        <li>📦 <strong>點擊包裹</strong>：當客戶到達時，點擊對應包裹完成交易</li>
+                        <li>⬆️ <strong>升級商店</strong>：賺錢後升級倉庫容量和效率</li>
+                    </ol>
+
+                    <h3>小提示：</h3>
+                    <ul>
+                        <li>快速服務客戶可以提升聲譽</li>
+                        <li>聲譽越高，客戶付的小費越多</li>
+                        <li>不要讓倉庫滿了，否則無法接收新包裹</li>
+                        <li>及時升級可以賺更多錢！</li>
+                    </ul>
+
+                    <button class="btn btn-primary btn-large" onclick="startGame()">開始遊戲 🚀</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>

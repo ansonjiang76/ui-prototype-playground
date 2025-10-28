@@ -1,0 +1,539 @@
+/* ==================== 全局樣式 ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang HK", "Microsoft JhengHei", sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+#game-container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==================== 狀態欄 ==================== */
+.status-bar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 12px;
+    border-radius: 0 0 20px 20px;
+    display: flex;
+    justify-content: space-around;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.stat-item .icon {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+/* ==================== 商店標題 ==================== */
+.shop-header {
+    text-align: center;
+    color: white;
+    padding: 10px 20px;
+    margin-bottom: 20px;
+}
+
+.shop-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    margin-bottom: 5px;
+}
+
+.shop-subtitle {
+    font-size: 14px;
+    opacity: 0.9;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ==================== 遊戲區域 ==================== */
+.game-area {
+    background: white;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 0 15px 20px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    flex: 1;
+}
+
+.storage-section,
+.queue-section {
+    margin-bottom: 20px;
+}
+
+.storage-section h2,
+.queue-section h2 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+/* ==================== 倉庫網格 ==================== */
+.storage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    gap: 10px;
+    min-height: 150px;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 12px;
+}
+
+.storage-slot {
+    aspect-ratio: 1;
+    background: white;
+    border: 2px dashed #ddd;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.storage-slot.filled {
+    border: 2px solid #4CAF50;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    animation: slideIn 0.3s ease;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.storage-slot.filled:active {
+    transform: scale(0.95);
+}
+
+.storage-slot.claimed {
+    animation: claimAnimation 0.5s ease;
+}
+
+/* ==================== 客戶隊列 ==================== */
+.customer-queue {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    min-height: 80px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.customer-queue::-webkit-scrollbar {
+    display: none;
+}
+
+.customer {
+    min-width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    animation: customerArrival 0.5s ease;
+    position: relative;
+    cursor: pointer;
+}
+
+.customer::after {
+    content: attr(data-package);
+    position: absolute;
+    bottom: -20px;
+    font-size: 20px;
+}
+
+.customer.waiting {
+    animation: waiting 2s ease-in-out infinite;
+}
+
+.customer.happy {
+    animation: happy 0.5s ease;
+}
+
+/* ==================== 操作按鈕 ==================== */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px 20px 0 0;
+}
+
+.btn {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-icon {
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+
+.btn-text {
+    font-size: 11px;
+}
+
+.btn-cost {
+    font-size: 10px;
+    margin-top: 2px;
+    opacity: 0.8;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+    color: white;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+    color: white;
+}
+
+.btn-large {
+    width: 100%;
+    padding: 16px;
+    font-size: 18px;
+    margin-top: 20px;
+}
+
+/* ==================== 通知訊息 ==================== */
+.notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    background: white;
+    padding: 20px 30px;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    z-index: 1000;
+    max-width: 80%;
+    transition: all 0.3s ease;
+}
+
+.notification.show {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.notification.success {
+    color: #4CAF50;
+}
+
+.notification.error {
+    color: #f44336;
+}
+
+.notification.info {
+    color: #2196F3;
+}
+
+/* ==================== 彈窗模態框 ==================== */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    max-width: 400px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.3);
+    animation: modalSlideIn 0.3s ease;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    font-size: 22px;
+    color: #333;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.close-btn:active {
+    background: #f0f0f0;
+}
+
+/* ==================== 升級選項 ==================== */
+.upgrade-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.upgrade-option {
+    display: flex;
+    gap: 16px;
+    padding: 16px;
+    background: #f8f9fa;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.upgrade-option:active {
+    transform: scale(0.98);
+    border-color: #667eea;
+}
+
+.upgrade-icon {
+    font-size: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upgrade-info {
+    flex: 1;
+}
+
+.upgrade-info h3 {
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.upgrade-info p {
+    font-size: 13px;
+    color: #666;
+    margin: 2px 0;
+}
+
+.upgrade-price {
+    font-weight: 600;
+    color: #667eea;
+    font-size: 14px !important;
+}
+
+/* ==================== 教學內容 ==================== */
+.tutorial-content {
+    line-height: 1.6;
+}
+
+.tutorial-content h3 {
+    font-size: 18px;
+    color: #333;
+    margin: 16px 0 8px;
+}
+
+.tutorial-content p {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 12px;
+}
+
+.tutorial-content ol,
+.tutorial-content ul {
+    padding-left: 20px;
+    margin-bottom: 16px;
+}
+
+.tutorial-content li {
+    font-size: 14px;
+    color: #666;
+    margin: 8px 0;
+}
+
+/* ==================== 動畫效果 ==================== */
+@keyframes slideIn {
+    from {
+        transform: scale(0) rotate(180deg);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1) rotate(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes claimAnimation {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.2) rotate(10deg);
+    }
+    100% {
+        transform: scale(0) rotate(360deg);
+    }
+}
+
+@keyframes customerArrival {
+    from {
+        transform: translateX(-100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes waiting {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+@keyframes happy {
+    0%, 100% {
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        transform: scale(1.2) rotate(-10deg);
+    }
+    75% {
+        transform: scale(1.2) rotate(10deg);
+    }
+}
+
+@keyframes modalSlideIn {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* ==================== 響應式設計 ==================== */
+@media (max-width: 375px) {
+    .storage-grid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+    }
+
+    .shop-header h1 {
+        font-size: 24px;
+    }
+
+    .btn-text {
+        font-size: 10px;
+    }
+}
+
+@media (min-width: 768px) {
+    #game-container {
+        max-width: 600px;
+    }
+
+    .storage-grid {
+        grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    }
+}
+
+/* ==================== iOS 特殊優化 ==================== */
+@supports (-webkit-touch-callout: none) {
+    body {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    .action-buttons {
+        padding-bottom: calc(15px + env(safe-area-inset-bottom));
+    }
+}
